@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>Vault — Cofre pessoal</title>
+<style>
+:root{color-scheme:dark;--bg:#09111e;--panel:#111d30;--panel2:#17263d;--line:#293b56;--text:#f2f6fc;--muted:#9aabc2;--blue:#79b5ff;--green:#55d6a6;--red:#ff8292}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#1a3455 0,transparent 38%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea{font:inherit}button{border:0;border-radius:12px;padding:12px 16px;background:var(--blue);color:#081526;font-weight:750;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.secondary{background:#223650;color:#e7f0fc;border:1px solid var(--line)}.danger{background:#482632;color:#ffdfe4;border:1px solid #713b4b}
+.wrap{max-width:1120px;margin:auto;padding:26px 20px 55px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.brand{display:flex;gap:12px;align-items:center}.logo{height:45px;width:45px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#9bd0ff,#4e84db);color:#081526;font-size:23px;font-weight:900}.brand h1{font-size:20px;margin:0}.brand p{font-size:12px;color:var(--muted);margin:3px 0 0}.secure{font-size:12px;color:#a5f0d1;background:#15382f;border:1px solid #255746;padding:8px 11px;border-radius:30px}
+.panel{background:linear-gradient(160deg,#15243a,#101a2a);border:1px solid var(--line);border-radius:22px;padding:25px;box-shadow:0 20px 55px #0004}.auth{max-width:470px;margin:8vh auto}.auth h2{font-size:26px;margin:0 0 8px}.muted{color:var(--muted);line-height:1.55}.field{display:grid;gap:7px;margin:15px 0}.field label{font-size:13px;font-weight:700;color:#cfdaea}.field input,.field textarea,.search{width:100%;border:1px solid var(--line);border-radius:12px;background:#0a1423;color:var(--text);padding:13px;outline:none}.field input:focus,.field textarea:focus,.search:focus{border-color:var(--blue)}.field textarea{min-height:85px;resize:vertical}.hidden{display:none!important}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.notice{font-size:12px;line-height:1.55;padding:13px;border-radius:13px;margin-top:16px;background:#382f1c;color:#f5dda8;border:1px solid #5b4c2d}.notice.info{background:#142d45;color:#c4e1ff;border-color:#294a6a}.notice.good{background:#15362e;color:#b5f1d8;border-color:#285846}
+.heading{display:flex;justify-content:space-between;gap:16px;align-items:center}.heading h2{margin:0 0 5px;font-size:23px}.toolbar{display:flex;gap:10px;align-items:center;margin:20px 0;flex-wrap:wrap}.search{flex:1;min-width:200px}.stat{background:#0d1929;border:1px solid var(--line);padding:10px 14px;border-radius:12px;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:19px;color:var(--text);margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}.entry{background:#111f33;border:1px solid var(--line);border-radius:17px;padding:17px;min-width:0}.entryhead{display:flex;gap:11px;align-items:center;margin-bottom:14px}.entryicon{width:40px;height:40px;display:grid;place-items:center;background:#213957;border-radius:13px;color:#b6d8ff;font-weight:800}.entry h3{margin:0;font-size:15px}.entry small,.detail{color:var(--muted)}.entry small{font-size:12px}.detail{font-size:11px;letter-spacing:.05em;margin:11px 0 5px}.value{display:flex;align-items:center;gap:7px;background:#0a1423;border-radius:10px;padding:9px;min-width:0}.value span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}.mini{background:#263d5c;color:#e2efff;padding:7px 9px;border-radius:8px;font-size:11px}.actions{display:flex;gap:8px;margin-top:14px}.actions button{flex:1;padding:9px;font-size:12px}.empty{text-align:center;padding:50px 16px;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}
+.modalback{position:fixed;inset:0;background:#020711d9;z-index:5;display:grid;place-items:center;padding:18px}.modal{width:min(530px,100%);max-height:92vh;overflow:auto;background:#15243a;border:1px solid var(--line);border-radius:20px;padding:23px}.modal h2{margin:0 0 15px}.foot{text-align:center;color:#70839e;font-size:11px;margin-top:25px}
+@media(max-width:620px){.wrap{padding:18px 13px 40px}.top{margin-bottom:20px}.secure{display:none}.panel{padding:19px}.auth{margin:5vh auto}.heading{align-items:flex-start;flex-direction:column}.heading button{width:100%}.toolbar button{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">V</div><div><h1>Vault</h1><p>Seu cofre pessoal de acessos</p></div></div><span class="secure">● Criptografia AES-256</span></header>
+
+<section id="setup" class="panel auth hidden">
+<h2>Crie seu cofre</h2><p class="muted">Uma senha mestra protege e criptografa todos os seus acessos.</p>
+<div class="field"><label for="master1">Senha mestra</label><input id="master1" type="password" autocomplete="new-password" placeholder="Mínimo de 12 caracteres"></div>
+<div class="field"><label for="master2">Confirme a senha</label><input id="master2" type="password" autocomplete="new-password" placeholder="Digite novamente"></div>
+<button id="createBtn" style="width:100%">Criar cofre seguro</button>
+<div class="notice">Guarde sua senha mestra. Ela não pode ser recuperada. O Face ID será configurado em seguida quando o site estiver em um endereço HTTPS compatível.</div>
+</section>
+
+<section id="unlock" class="panel auth hidden">
+<div style="text-align:center;margin-bottom:18px"><div style="font-size:42px">🔐</div><h2>Seu cofre está bloqueado</h2><p class="muted">Autentique-se para acessar seus dados.</p></div>
+<div id="faceArea" class="hidden"><button id="faceBtn" style="width:100%">⌾ Desbloquear com Face ID</button><p class="muted" style="font-size:12px;text-align:center">Use o Face ID ou a autenticação biométrica do dispositivo.</p></div>
+<div class="field"><label for="masterLogin">Senha mestra</label><input id="masterLogin" type="password" autocomplete="current-password" placeholder="Sua senha mestra"></div>
+<button id="unlockBtn" style="width:100%">Desbloquear cofre</button>
+<p id="unlockError" class="muted" role="alert"></p>
+<div id="faceHelp" class="notice info hidden">O Face ID ainda não foi ativado neste navegador. Entre com sua senha mestra e ative a biometria nas configurações do Vault.</div>
+</section>
+
+<main id="app" class="hidden">
+<div class="heading"><div><h2>Seus acessos</h2><p class="muted" style="margin:0">Tudo organizado em um só lugar, protegido por criptografia.</p></div><button id="addBtn">＋ Novo acesso</button></div>
+<div id="faceStatus" class="notice info hidden"></div>
+<div class="toolbar"><input id="search" class="search" placeholder="Buscar serviço, usuário ou categoria…"><div class="stat">Acessos<strong id="count">0</strong></div></div>
+<div id="entries" class="grid"></div>
+<div class="toolbar"><button class="secondary" id="faceSetupBtn">⌾ Configurar Face ID</button><button class="secondary" id="exportBtn">Exportar backup criptografado</button><button class="secondary" id="importBtn">Importar backup</button><button class="danger" id="lockBtn">Bloquear cofre</button><input type="file" id="importFile" accept=".json,application/json" class="hidden"></div>
+<p class="muted" style="font-size:12px">O backup é criptografado. Para recuperar seus dados, você precisará da senha mestra e, se ativado, cadastrar novamente uma passkey no novo dispositivo.</p>
+</main>
+<p class="foot">Vault · Seus dados ficam armazenados neste navegador.</p>
+</div>
+
+<div id="modalBack" class="modalback hidden"><div class="modal">
+<h2 id="modalTitle">Novo acesso</h2><form id="entryForm"><input id="entryId" type="hidden">
+<div class="field"><label for="service">Nome do serviço *</label><input id="service" required maxlength="70" placeholder="Ex.: E-mail, streaming, banco…"></div>
+<div class="field"><label for="category">Categoria</label><input id="category" maxlength="40" placeholder="Pessoal, trabalho, entretenimento…"></div>
+<div class="field"><label for="username">Usuário / e-mail</label><input id="username" autocomplete="off" maxlength="160"></div>
+<div class="field"><label for="password">Senha</label><div class="row"><input id="password" type="password" autocomplete="new-password" maxlength="500"><button type="button" class="secondary" id="togglePassword" style="flex:0 0 auto">Mostrar</button></div></div>
+<div class="field"><label for="url">Site (opcional)</label><input id="url" type="url" placeholder="https://…"></div>
+<div class="field"><label for="notes">Observações (opcional)</label><textarea id="notes" maxlength="1000" placeholder="Informações adicionais"></textarea></div>
+<div class="row"><button type="submit">Salvar acesso</button><button type="button" class="secondary" id="cancelBtn">Cancelar</button></div>
+</form></div></div>
+
+<script>
+const $=id=>document.getElementById(id), STORE='vault_encrypted_v1';
+let key=null,records=[],salt=null,idleTimer=null,faceVerified=false;
+const enc=new TextEncoder(),dec=new TextDecoder();
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const b64url=b=>b64(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const fromB64url=s=>un64(s.replace(/-/g,'+').replace(/_/g,'/'));
+const randomBytes=n=>crypto.getRandomValues(new Uint8Array(n));
+function show(id){['setup','unlock','app'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+function saved(){try{return JSON.parse(localStorage.getItem(STORE))}catch{return null}}
+function secureReady(){return window.isSecureContext&&!!navigator.credentials&&!!crypto.subtle}
+async function derive(pass,s){const m=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:310000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function encryptData(data,k){const iv=randomBytes(12),cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(JSON.stringify(data)));return{iv:b64(iv),data:b64(cipher)}}
+async function decryptData(p,k){const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(p.iv)},k,un64(p.data));return JSON.parse(dec.decode(plain))}
+async function persist(){const old=saved()||{};const crypt=await encryptData(records,key);localStorage.setItem(STORE,JSON.stringify({version:2,salt:b64(salt),...crypt,passkey:old.passkey||null}))}
+function resetIdle(){clearTimeout(idleTimer);idleTimer=setTimeout(lock,60000)}
+function lock(){key=null;records=[];faceVerified=false;clearTimeout(idleTimer);$('masterLogin').value='';show('unlock');refreshUnlock()}
+['click','keydown','touchstart'].forEach(e=>document.addEventListener(e,()=>{if(key)resetIdle()},{passive:true}));
+function refreshUnlock(){const data=saved(),has=!!data?.passkey;$('faceArea').classList.toggle('hidden',!has);$('faceHelp').classList.toggle('hidden',has);$('faceBtn').disabled=false;$('faceBtn').textContent='⌾ Desbloquear com Face ID';$('unlockError').textContent=''}
+function setApp(){show('app');render();resetIdle();const data=saved();const status=$('faceStatus');if(data?.passkey){status.className='notice good';status.textContent='Face ID / passkey ativado neste dispositivo. O cofre também exige sua senha mestra para descriptografar os dados.';$('faceSetupBtn').textContent='⌾ Gerenciar Face ID'}else{status.className='notice info';status.textContent='Face ID ainda não configurado. Ative para adicionar uma etapa biométrica ao desbloqueio.'}}
+async function registerPasskey(){
+ if(!secureReady()){alert('Para configurar Face ID, publique este site em um endereço HTTPS e abra-o no Safari do iPhone. Um arquivo HTML aberto diretamente não permite WebAuthn.');return false}
+ try{
+  const challenge=randomBytes(32),userId=randomBytes(16);
+  const cred=await navigator.credentials.create({publicKey:{challenge,rp:{name:'Vault — Cofre pessoal',id:location.hostname},user:{id:userId,name:'usuario-vault',displayName:'Usuário Vault'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'required',requireResidentKey:true,userVerification:'required'},attestation:'none',timeout:60000}});
+  if(!cred)throw new Error('Cadastro cancelado.');
+  const response=cred.response,publicKey=response.getPublicKey?.(),algorithm=response.getPublicKeyAlgorithm?.();
+  if(!publicKey||!algorithm)throw new Error('Este navegador não disponibilizou a chave pública da passkey. Atualize o Safari ou use um navegador compatível.');
+  const data=saved()||{};data.passkey={id:b64(cred.rawId),publicKey:b64(publicKey),algorithm,createdAt:new Date().toISOString()};localStorage.setItem(STORE,JSON.stringify(data));
+  alert('Face ID configurado! Nos próximos acessos, a biometria será solicitada antes da senha mestra.');setApp();return true;
+ }catch(e){alert('Não foi possível configurar o Face ID: '+(e.message||'operação cancelada'));return false}
+}
+function derToRaw(sig){const a=new Uint8Array(sig);if(a[0]!==0x30) return a;let i=2;if(a[1]&0x80)i+=1+(a[1]&0x7f);if(a[i++]!==0x02)throw Error('Assinatura inválida');let rl=a[i++],r=a.slice(i,i+rl);i+=rl;if(a[i++]!==0x02)throw Error('Assinatura inválida');let sl=a[i++],s=a.slice(i,i+sl);const trim=x=>x[0]===0?x.slice(1):x; r=trim(r);s=trim(s);const out=new Uint8Array(64);out.set(r.slice(-32),32-Math.min(32,r.length));out.set(s.slice(-32),64-Math.min(32,s.length));return out}
+async function authenticatePasskey(){
+ const data=saved(),pk=data?.passkey;if(!pk) return true;
+ if(!secureReady())throw Error('Abra o Vault pelo mesmo endereço HTTPS em que o Face ID foi cadastrado.');
+ const challenge=randomBytes(32),cred=await navigator.credentials.get({publicKey:{challenge,rpId:location.hostname,allowCredentials:[{type:'public-key',id:un64(pk.id)}],userVerification:'required',timeout:60000}});
+ if(!cred)throw Error('Autenticação cancelada.');
+ const clientJSON=new Uint8Array(cred.response.clientDataJSON),client=JSON.parse(dec.decode(clientJSON));
+ if(client.type!=='webauthn.get'||client.origin!==location.origin||client.challenge!==b64url(challenge))throw Error('Resposta de autenticação inválida.');
+ const authData=new Uint8Array(cred.response.authenticatorData),rpHash=new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(location.hostname)));
+ for(let i=0;i<32;i++)if(authData[i]!==rpHash[i])throw Error('Origem da passkey não confere.');
+ if(!(authData[32]&1)||!(authData[32]&4))throw Error('A biometria ou verificação do dispositivo não foi confirmada.');
+ const clientHash=new Uint8Array(await crypto.subtle.digest('SHA-256',clientJSON)),signed=new Uint8Array(authData.length+clientHash.length);signed.set(authData);signed.set(clientHash,authData.length);
+ let algorithm,format='spki';if(pk.algorithm===-7)algorithm={name:'ECDSA',namedCurve:'P-256'};else if(pk.algorithm===-257)algorithm={name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'};else throw Error('Algoritmo de passkey não suportado.');
+ const publicKey=await crypto.subtle.importKey(format,un64(pk.publicKey),algorithm,false,['verify']);
+ let signature=new Uint8Array(cred.response.signature);if(pk.algorithm===-7)signature=derToRaw(signature);
+ const valid=await crypto.subtle.verify(pk.algorithm===-7?{name:'ECDSA',hash:'SHA-256'}:{name:'RSASSA-PKCS1-v1_5'},publicKey,signature,signed);
+ if(!valid)throw Error('Não foi possível validar a autenticação biométrica.');faceVerified=true;return true
+}
+async function init(){if(!crypto.subtle){alert('Seu navegador não oferece criptografia segura. Atualize o navegador.');return}if(saved()) {show('unlock');refreshUnlock()} else show('setup')}
+$('createBtn').onclick=async()=>{const a=$('master1').value,b=$('master2').value;if(a.length<12){alert('Escolha uma senha mestra com pelo menos 12 caracteres.');return}if(a!==b){alert('As senhas não coincidem.');return}
+ salt=randomBytes(16);key=await derive(a,salt);records=[];localStorage.setItem(STORE,JSON.stringify({version:2,salt:b64(salt),...(await encryptData(records,key)),passkey:null}));$('master1').value=$('master2').value='';show('app');render();setApp();await registerPasskey()};
+$('faceBtn').onclick=async()=>{const btn=$('faceBtn');btn.disabled=true;btn.textContent='Aguardando Face ID…';try{await authenticatePasskey();$('unlockError').textContent='Biometria confirmada. Agora informe sua senha mestra.';$('masterLogin').focus()}catch(e){$('unlockError').textContent=e.message||'Falha na autenticação.'}finally{btn.disabled=false;btn.textContent='⌾ Tentar Face ID novamente'}};
+$('unlockBtn').onclick=async()=>{try{const data=saved();if(!data)throw Error('Cofre não encontrado.');if(data.passkey&&!faceVerified)throw Error('Primeiro, confirme sua identidade com o Face ID.');salt=un64(data.salt);key=await derive($('masterLogin').value,salt);records=await decryptData(data,key);$('unlockError').textContent='';$('masterLogin').value='';faceVerified=false;setApp()}catch(e){key=null;$('unlockError').textContent=e.message==='The operation failed'?'Senha mestra incorreta.':(e.message||'Senha incorreta ou cofre danificado.');}}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){const q=$('search').value.toLowerCase(),list=records.filter(r=>[r.service,r.category,r.username].join(' ').toLowerCase().includes(q));$('count').textContent=records.length;$('entries').innerHTML=list.length?list.map(r=>`<article class="entry"><div class="entryhead"><div class="entryicon">${safe((r.service||'?').trim().charAt(0).toUpperCase())}</div><div><h3>${safe(r.service)}</h3><small>${safe(r.category||'Sem categoria')}</small></div></div><div class="detail">USUÁRIO / E-MAIL</div><div class="value"><span>${safe(r.username||'Não informado')}</span><button class="mini" data-copy="${safe(r.id)}" data-field="username">Copiar</button></div><div class="detail">SENHA</div><div class="value"><span>••••••••••••</span><button class="mini" data-reveal="${safe(r.id)}">Mostrar</button><button class="mini" data-copy="${safe(r.id)}" data-field="password">Copiar</button></div>${r.url?`<div class="detail"><a style="color:#9bcaff" href="${safe(r.url)}" target="_blank" rel="noopener noreferrer">Abrir site ↗</a></div>`:''}${r.notes?`<div class="detail" style="letter-spacing:0">${safe(r.notes)}</div>`:''}<div class="actions"><button class="secondary" data-edit="${safe(r.id)}">Editar</button><button class="danger" data-delete="${safe(r.id)}">Excluir</button></div></article>`).join(''):'<div class="empty" style="grid-column:1/-1">Nenhum acesso encontrado.<br>Adicione seu primeiro login em “Novo acesso”.</div>'}
+$('entries').addEventListener('click',async e=>{const t=e.target;if(t.dataset.copy){const r=records.find(x=>x.id===t.dataset.copy);try{await navigator.clipboard.writeText(r?.[t.dataset.field]||'');const old=t.textContent;t.textContent='Copiado';setTimeout(()=>t.textContent=old,1200)}catch{alert('Não foi possível copiar neste navegador.')}}if(t.dataset.reveal){const r=records.find(x=>x.id===t.dataset.reveal);alert('Senha: '+(r?.password||''))}if(t.dataset.edit)openForm(records.find(x=>x.id===t.dataset.edit));if(t.dataset.delete&&confirm('Excluir este acesso permanentemente?')){records=records.filter(x=>x.id!==t.dataset.delete);await persist();render()}});
+function openForm(r=null){$('entryForm').reset();$('entryId').value=r?.id||'';$('service').value=r?.service||'';$('category').value=r?.category||'';$('username').value=r?.username||'';$('password').value=r?.password||'';$('url').value=r?.url||'';$('notes').value=r?.notes||'';$('modalTitle').textContent=r?'Editar acesso':'Novo acesso';$('modalBack').classList.remove('hidden')}
+$('addBtn').onclick=()=>openForm();$('cancelBtn').onclick=()=>$('modalBack').classList.add('hidden');$('modalBack').onclick=e=>{if(e.target===$('modalBack'))$('modalBack').classList.add('hidden')};
+$('entryForm').onsubmit=async e=>{e.preventDefault();const id=$('entryId').value||crypto.randomUUID(),item={id,service:$('service').value.trim(),category:$('category').value.trim(),username:$('username').value.trim(),password:$('password').value,url:$('url').value.trim(),notes:$('notes').value.trim()},i=records.findIndex(x=>x.id===id);if(i>=0)records[i]=item;else records.unshift(item);await persist();$('modalBack').classList.add('hidden');render()};
+$('togglePassword').onclick=()=>{const p=$('password');p.type=p.type==='password'?'text':'password';$('togglePassword').textContent=p.type==='password'?'Mostrar':'Ocultar'};
+$('search').oninput=render;$('lockBtn').onclick=lock;$('faceSetupBtn').onclick=registerPasskey;
+$('exportBtn').onclick=()=>{const blob=new Blob([localStorage.getItem(STORE)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vault-backup-criptografado.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.salt||!d.iv||!d.data)throw Error();if(!confirm('Importar substituirá todos os acessos atuais. Continuar?'))return;localStorage.setItem(STORE,JSON.stringify({...d,passkey:null}));lock();alert('Backup importado. Desbloqueie com a senha mestra do backup e configure o Face ID novamente.')}catch{alert('Arquivo de backup inválido.')}e.target.value=''};
+init();
+</script>
+</body></html>
